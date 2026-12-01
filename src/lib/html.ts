@@ -26,6 +26,17 @@ export function rewriteHtml(html: string): string {
     });
 }
 
+/**
+ * Fixes one image/file URL: old or broken hosts -> the current WordPress host
+ * (directly or through the Jetpack CDN). Used for ads, logos and gallery photos.
+ */
+export function normalizeAssetUrl(url: string): string {
+  if (!url) return url;
+  return url
+    .replace(ASSET_RE, (_m, dir) => `${WP_URL}/${dir}/`)
+    .replace(PHOTON_RE, (_m, cdn) => `${cdn}${wpHostPath}/`);
+}
+
 /** Turns a WordPress permalink into a path on this site. */
 export function toPath(url: string): string {
   if (!url) return "/";

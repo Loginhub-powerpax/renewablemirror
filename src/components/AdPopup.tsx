@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Ad } from "@/lib/ads";
+import { sizedImage } from "@/lib/image-loader";
 
 /** Home page popup banner (managed in WordPress as the "popup" HTML widget on the home page). */
 export default function AdPopup({ ad }: { ad: Ad }) {
@@ -51,11 +52,11 @@ export default function AdPopup({ ad }: { ad: Ad }) {
         {ad.link ? (
           <a href={ad.link} target="_blank" rel="sponsored noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ad.image} data-fallback={ad.fallback} suppressHydrationWarning alt={ad.alt} />
+            <img src={sizedImage(ad.image, 1500)} data-fallback={ad.fallback} suppressHydrationWarning alt={ad.alt} />
           </a>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={ad.image} data-fallback={ad.fallback} suppressHydrationWarning alt={ad.alt} />
+          <img src={sizedImage(ad.image, 1500)} data-fallback={ad.fallback} suppressHydrationWarning alt={ad.alt} />
         )}
       </div>
     </div>

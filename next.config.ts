@@ -17,12 +17,12 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
 
   images: {
-    // Images are resized by Jetpack's CDN (i0.wp.com) instead of the Next.js server
-    loader: "custom",
-    loaderFile: "./src/lib/image-loader.ts",
-    // few, well-chosen widths = small srcset attributes and a quickly-warmed CDN cache
+    // Built-in optimizer (/_next/image): resized + WebP, served from our own domain.
+    // few widths = small srcset attributes and few versions to generate (keep in sync with ALLOWED_WIDTHS)
     deviceSizes: [480, 800, 1200],
     imageSizes: [96, 200, 320],
+    // WordPress uploads don't change: let browsers and Hostinger's CDN keep resized versions for 30 days
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: "https", hostname: wpHost },
       { protocol: "https", hostname: "www.renewablemirror.com" },

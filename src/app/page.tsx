@@ -4,7 +4,7 @@ import PostCard from "@/components/PostCard";
 import SectionTitle from "@/components/SectionTitle";
 import Sidebar from "@/components/Sidebar";
 import { getAds, type Ad } from "@/lib/ads";
-import { HOME_SECTIONS, LOGO_URL, SITE_URL } from "@/lib/config";
+import { HOME_SECTIONS, LOGO_URL, ORG, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/config";
 import { getCategories, getPosts, type PostSummary, type Term } from "@/lib/wp";
 
 export const revalidate = 300;
@@ -25,7 +25,7 @@ function AdGroup({ ads, variant }: { ads: Ad[]; variant: "hero" | "inline" }) {
   return (
     <div className={`ad-group ad-group--${variant}`}>
       {ads.map((ad, i) => (
-        <AdBanner key={ad.image + i} ad={ad} eager={variant === "hero"} />
+        <AdBanner key={ad.image + i} ad={ad} eager={variant === "hero"} maxWidth={620} />
       ))}
     </div>
   );
@@ -68,7 +68,7 @@ export default async function HomePage() {
   return (
     <>
       <div className="container">
-        <h1 className="sr-only">Renewable Mirror – Renewable Energy News &amp; Insights India</h1>
+        <h1 className="sr-only">{SITE_NAME} – Renewable Energy News &amp; Insights India</h1>
 
         {lead && (
           <section className={`hero ${heroAds?.length ? "hero--ads" : ""}`}>
@@ -86,7 +86,8 @@ export default async function HomePage() {
         )}
 
         {heroAds?.length ? (
-          <section className="top-row" aria-label="Top stories">
+          <section className="top-row" aria-labelledby="top-stories">
+            <h2 id="top-stories" className="sr-only">Top stories</h2>
             {topRow.map((p) => (
               <PostCard key={p.id} post={p} variant="card" />
             ))}
@@ -144,10 +145,32 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Renewable Mirror",
-            url: SITE_URL,
-            potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search/?q={search_term_string}`, "query-input": "required name=search_term_string" },
+            "@graph": [
+              {
+                "@type": "NewsMediaOrganization",
+                "@id": `${SITE_URL}/#organization`,
+                name: SITE_NAME,
+                legalName: ORG.legalName,
+                url: `${SITE_URL}/`,
+                logo: { "@type": "ImageObject", url: LOGO_URL },
+                description: SITE_DESCRIPTION,
+                email: ORG.email,
+                telephone: ORG.telephone,
+                address: { "@type": "PostalAddress", ...ORG.address },
+                contactPoint: [
+                  { "@type": "ContactPoint", contactType: "customer service", email: ORG.email, telephone: ORG.telephone, areaServed: "IN", availableLanguage: "en" },
+                ],
+                sameAs: ORG.sameAs,
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                url: `${SITE_URL}/`,
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search/?q={search_term_string}`, "query-input": "required name=search_term_string" },
+              },
+            ],
           }),
         }}
       />

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryPhoto, GalleryVideo } from "@/lib/gallery";
-import photonLoader from "@/lib/image-loader";
+import { sizedImage } from "@/lib/image-loader";
 
 type Open = { kind: "photo"; index: number } | { kind: "video"; id: string; title: string } | null;
 
@@ -81,7 +81,7 @@ export default function MediaViewer({ targetId, photos }: { targetId: string; ph
   }
 
   const photo = photos[open.index];
-  const big = (p: GalleryPhoto) => photonLoader({ src: p.src, width: 1600, quality: 80 });
+  const big = (p: GalleryPhoto) => sizedImage(p.src, 1200);
   const next = photos[(open.index + 1) % photos.length];
 
   return (
@@ -130,7 +130,7 @@ export default function MediaViewer({ targetId, photos }: { targetId: string; ph
                 onClick={() => setOpen({ kind: "photo", index: i })}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photonLoader({ src: p.src, width: 96 })} data-fallback={p.fallback} suppressHydrationWarning alt="" loading="lazy" />
+                <img src={sizedImage(p.src, 96)} data-fallback={p.fallback} suppressHydrationWarning alt="" loading="lazy" />
               </button>
             ))}
           </div>

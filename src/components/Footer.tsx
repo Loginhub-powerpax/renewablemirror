@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LOGO_URL, SITE_NAME } from "@/lib/config";
+import { LOGO_URL, ORG, PRIVACY_PATH, SITE_NAME, TERMS_PATH } from "@/lib/config";
 import { getCategories } from "@/lib/wp";
 import { IconMail, SocialLinks } from "./Icons";
 
@@ -62,12 +62,14 @@ export default async function Footer() {
             <li><Link href="/advertise/">Advertise</Link></li>
             <li><Link href="/subscription/">Subscription</Link></li>
             <li><Link href="/contact-us/">Contact Us</Link></li>
+            <li><Link href={TERMS_PATH}>Terms of Use</Link></li>
+            <li><Link href={PRIVACY_PATH}>Privacy Policy</Link></li>
           </ul>
-          <p className="footer-contact">
-            <IconMail size={16} /> neha@renewablemirror.com
+          <address className="footer-contact">
+            <IconMail size={16} /> <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
             <br />
-            Phone: +91-120-5162126
-          </p>
+            Phone: <a href={`tel:${ORG.telephone.replace(/[^+\d]/g, "")}`}>{ORG.telephone}</a>
+          </address>
         </div>
       </div>
       <div className="footer-bottom">

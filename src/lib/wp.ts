@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { REVALIDATE, WP_URL } from "./config";
-import { decodeEntities, stripTags, toPath } from "./html";
+import { toOrigin } from "./image-loader";
+import { decodeEntities, normalizeAssetUrl, stripTags, toPath } from "./html";
 
 /* ----------------------------------------------------------------------------
  * Types
@@ -98,10 +99,10 @@ function pickImage(media: Raw, prefer: string[] = ["large", "medium_large", "ful
   const sizes = media.media_details?.sizes || {};
   for (const name of prefer) {
     const s = sizes[name];
-    if (s?.source_url) return { src: s.source_url, width: s.width, height: s.height, alt: media.alt_text || "" };
+    if (s?.source_url) return { src: toOrigin(normalizeAssetUrl(s.source_url)), width: s.width, height: s.height, alt: media.alt_text || "" };
   }
   return {
-    src: media.source_url,
+    src: toOrigin(normalizeAssetUrl(media.source_url)),
     width: media.media_details?.width || 1200,
     height: media.media_details?.height || 675,
     alt: media.alt_text || "",

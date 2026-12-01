@@ -1,7 +1,7 @@
 import { parse } from "node-html-parser";
 import { cache } from "react";
-import { decodeEntities } from "./html";
-import { originUrl } from "./image-loader";
+import { decodeEntities, normalizeAssetUrl } from "./html";
+import { originUrl, toOrigin } from "./image-loader";
 import { getPageBySlug, type Post } from "./wp";
 
 /**
@@ -33,7 +33,7 @@ async function videoTitle(id: string): Promise<string> {
 /** Biggest URL WordPress offers for an image (from srcset), without size params. */
 function fullImageUrl(img: ReturnType<typeof parse>): string {
   const src = img.getAttribute("src") || img.getAttribute("data-src") || "";
-  return decodeEntities(src).replace(/\?.*$/, "");
+  return toOrigin(normalizeAssetUrl(decodeEntities(src).replace(/\?.*$/, "")));
 }
 
 export const getGallery = cache(async (slug = "gallery"): Promise<Gallery | null> => {

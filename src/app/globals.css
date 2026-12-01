@@ -467,7 +467,7 @@ form.submitting { opacity: .6; pointer-events: none; }
 .footer-logo { background: #fff; padding: 8px; border-radius: var(--radius-sm); height: auto; }
 .footer-social { color: #fff; flex-wrap: wrap; }
 .footer-social a { width: 36px; height: 36px; background: rgba(255,255,255,.08); }
-.footer-contact { margin: 16px 0 0; line-height: 1.8; overflow-wrap: anywhere; }
+.footer-contact { margin: 16px 0 0; line-height: 1.8; overflow-wrap: anywhere; font-style: normal; }
 .footer-contact svg { vertical-align: -3px; margin-right: 4px; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px)); font-size: 13px; }
 .footer-bottom-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
@@ -523,3 +523,6 @@ form.submitting { opacity: .6; pointer-events: none; }
 .eyebrow, .kicker, .section-more { color: var(--red-text); }
 .author-box p, .single-image figcaption { color: #4b5563; }
 .band--dark .kicker { color: #ff9a9a; }
+
+/* sidebar banners from WordPress widgets have no size: reserve a square so the page doesn't jump */
+.sidebar-ads .ad img:not([width]) { aspect-ratio: auto 1 / 1; object-fit: contain; }

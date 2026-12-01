@@ -13,7 +13,6 @@ import SectionTitle from "@/components/SectionTitle";
 import Sidebar from "@/components/Sidebar";
 import WpContent from "@/components/WpContent";
 import { POSTS_PER_PAGE, SITE_URL } from "@/lib/config";
-import { originUrl } from "@/lib/image-loader";
 import { demoteH1, formatDate, rewriteHtml, stripTags, truncate } from "@/lib/html";
 import { seoForArchive, seoForEntry } from "@/lib/seo";
 import {
@@ -220,7 +219,6 @@ async function PostView({ post }: { post: Post }) {
                 preload
                 fetchPriority="high"
                 loading="eager"
-                data-fallback={originUrl(post.image.src)} suppressHydrationWarning
               />
               {post.image.alt && post.image.alt !== post.title && <figcaption>{post.image.alt}</figcaption>}
             </figure>

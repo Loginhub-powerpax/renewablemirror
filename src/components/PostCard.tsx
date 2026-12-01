@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, truncate } from "@/lib/html";
-import { originUrl } from "@/lib/image-loader";
 import type { PostSummary } from "@/lib/wp";
 
 type Variant = "overlay" | "hero" | "card" | "list" | "compact";
@@ -37,13 +36,15 @@ export default function PostCard({
   priority?: boolean;
 }) {
   const img = post.image;
+  // the big top story is a level-2 heading; every other card is level 3 (keeps heading order valid)
+  const Title = variant === "overlay" ? "h2" : "h3";
   return (
     <article className={`post-card post-card--${variant}`}>
       {img && (
         <Link href={post.path} className="post-card__media" tabIndex={-1} aria-hidden>
           {variant === "compact" ? (
             // fixed size thumbnail -> tiny srcset (1x / 2x)
-            <Image src={img.src} alt="" width={96} height={96} style={{ objectFit: "cover" }} data-fallback={originUrl(img.src)} suppressHydrationWarning />
+            <Image src={img.src} alt="" width={96} height={96} style={{ objectFit: "cover" }} />
           ) : (
             <Image
               src={img.src}
@@ -54,16 +55,15 @@ export default function PostCard({
               fetchPriority={priority ? "high" : undefined}
               loading={priority ? "eager" : "lazy"}
               style={{ objectFit: "cover" }}
-              data-fallback={originUrl(img.src)} suppressHydrationWarning
             />
           )}
         </Link>
       )}
       <div className="post-card__body">
         {variant !== "compact" && <CategoryBadge post={post} plain={variant !== "overlay"} />}
-        <h3 className="post-card__title">
+        <Title className="post-card__title">
           <Link href={post.path}>{post.title}</Link>
-        </h3>
+        </Title>
         {(variant === "hero" || variant === "list" || variant === "overlay") && post.excerpt && (
           <p className="post-card__excerpt">{truncate(post.excerpt, variant === "list" ? 140 : 180)}</p>
         )}

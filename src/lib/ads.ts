@@ -1,7 +1,7 @@
 import { parse, type HTMLElement } from "node-html-parser";
 import { cache } from "react";
 import { LEGACY_HOSTS, WP_URL } from "./config";
-import { decodeEntities } from "./html";
+import { decodeEntities, normalizeAssetUrl } from "./html";
 import { originUrl } from "./image-loader";
 
 /**
@@ -41,7 +41,7 @@ const REVALIDATE_ADS = 600;
 function imgSrc(img: HTMLElement): string | null {
   const src = img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "";
   if (!src || src.startsWith("data:")) return null;
-  return decodeEntities(src);
+  return normalizeAssetUrl(decodeEntities(src));
 }
 
 /** Size from attributes, or from Jetpack CDN "?fit=1024,159" / "?resize=" params. */

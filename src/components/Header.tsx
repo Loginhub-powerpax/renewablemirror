@@ -27,6 +27,13 @@ const FALLBACK_MENU: MenuItem[] = [
   { label: "ADVERTISE", path: "/advertise/", children: [] },
 ];
 
+// Declarative WebMCP: lets in-browser AI agents use the search form as a tool
+const SEARCH_TOOL: Record<string, string> = {
+  toolname: "search_site",
+  tooldescription: "Search Renewable Mirror news articles about renewable energy in India and open the results page.",
+};
+const SEARCH_PARAM: Record<string, string> = { toolparamdescription: "Search keywords, e.g. 'solar tender Gujarat'" };
+
 function NavLink({ item }: { item: MenuItem }) {
   if (item.path === "#" || !item.path) return <span className="nav-link">{item.label}</span>;
   return (
@@ -84,7 +91,7 @@ export default async function Header() {
         {ads.header.length > 0 && (
           <div className="header-ads">
             {ads.header.map((ad, i) => (
-              <AdBanner key={ad.image + i} ad={ad} eager />
+              <AdBanner key={ad.image + i} ad={ad} eager maxWidth={540} />
             ))}
           </div>
         )}
@@ -92,7 +99,7 @@ export default async function Header() {
       {ads.headerMobile.length > 0 && (
         <div className="container header-ads-mobile">
           {ads.headerMobile.map((ad, i) => (
-            <AdBanner key={ad.image + i} ad={ad} />
+            <AdBanner key={ad.image + i} ad={ad} maxWidth={500} />
           ))}
         </div>
       )}
@@ -126,8 +133,8 @@ export default async function Header() {
             </ul>
             <SocialLinks size={18} className="social drawer-social" />
           </div>
-          <form action="/search/" className="header-search" role="search">
-            <input type="search" name="q" placeholder="Search news…" aria-label="Search news" />
+          <form action="/search/" className="header-search" role="search" {...SEARCH_TOOL}>
+            <input type="search" name="q" placeholder="Search news…" aria-label="Search news" {...SEARCH_PARAM} />
             <button type="submit" aria-label="Search">
               <IconSearch size={17} />
             </button>

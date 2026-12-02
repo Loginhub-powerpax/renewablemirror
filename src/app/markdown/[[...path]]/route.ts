@@ -25,7 +25,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
     // the HTML page is the canonical, indexable version
     Link: `<${SITE_URL}${pathname}>; rel="canonical"`,
     "X-Robots-Tag": "noindex",
-    "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400",
+    // never let a shared cache (Hostinger CDN) store this: it shares the page's URL, and a CDN that
+    // ignores Vary: Accept would otherwise serve Markdown to browsers
+    "Cache-Control": "private, no-store",
   };
   if (!md) return new Response(`# Page not found\n\nNothing lives at ${SITE_URL}${pathname}. See ${SITE_URL}/llms.txt for an index.\n`, { status: 404, headers });
   return new Response(md, { headers: { ...headers, "X-Markdown-Tokens": String(Math.ceil(md.length / 4)) } });

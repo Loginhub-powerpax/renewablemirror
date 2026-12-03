@@ -78,10 +78,22 @@ function parseHead(rawHead: string, path: string): Seo {
 // Leftover WooCommerce / test pages in WordPress: keep them reachable but out of Google
 const NOINDEX_PATHS = ["/cart/", "/cart-2/", "/checkout/", "/my-account/", "/shop/", "/elementor-11162/", "/interview2/"];
 
+/**
+ * Indexable pages. max-image-preview:large lets Google show big images (required for Google Discover);
+ * max-snippet / max-video-preview -1 = no length limit. (Rank Math used to add these.)
+ */
+export const INDEX_ROBOTS = {
+  index: true,
+  follow: true,
+  "max-image-preview": "large",
+  "max-snippet": -1,
+  "max-video-preview": -1,
+} as const;
+
 export async function seoForEntry(entry: Post): Promise<Seo> {
   const seo = await buildSeo(entry);
   seo.jsonLd = enrichJsonLd(seo.jsonLd, entry, `${SITE_URL}${entry.path}`);
-  seo.metadata.robots = NOINDEX_PATHS.includes(entry.path) ? { index: false, follow: true } : { index: true, follow: true };
+  seo.metadata.robots = NOINDEX_PATHS.includes(entry.path) ? { index: false, follow: true } : INDEX_ROBOTS;
   if (!seo.metadata.description) seo.metadata.description = `${entry.title} – ${SITE_NAME}, India's renewable energy magazine.`;
   return seo;
 }
@@ -147,7 +159,7 @@ export function seoForArchive(opts: { title: string; description?: string; path:
     title: `${opts.title}${pageSuffix}`,
     description,
     alternates: { canonical },
-    robots: opts.noindex ? { index: false, follow: true } : undefined,
+    robots: opts.noindex ? { index: false, follow: true } : INDEX_ROBOTS,
     openGraph: { type: "website", title: `${opts.title}${pageSuffix}`, description, url: canonical, siteName: SITE_NAME, images: [{ url: LOGO_URL }] },
   };
 }

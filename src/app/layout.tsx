@@ -7,6 +7,7 @@ import { getAds } from "@/lib/ads";
 import AgentTools from "@/components/AgentTools";
 import Analytics from "@/components/Analytics";
 import { GA_ID, LOGO_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, WP_URL } from "@/lib/config";
+import { INDEX_ROBOTS } from "@/lib/seo";
 import "./globals.css";
 
 const body = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-body", display: "swap" });
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
   icons: { icon: LOGO_URL, apple: LOGO_URL },
   alternates: { types: { "application/rss+xml": `${SITE_URL}/feed/`, "text/plain": `${SITE_URL}/llms.txt` } },
   openGraph: { siteName: SITE_NAME, locale: "en_US", type: "website" },
+  // default for every page (homepage, sections, legal pages); pages that must not be indexed override it
+  robots: INDEX_ROBOTS,
 };
 
 export const viewport: Viewport = { themeColor: "#E60000" };

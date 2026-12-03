@@ -6,7 +6,7 @@
  * Paragraphs may contain Markdown-style links: [text](/path/ or mailto:…).
  * If robots.txt Content-Signal changes, update the "Automated access and AI use" section to match.
  */
-import { ORG, PRIVACY_PATH, SITE_NAME, SITE_URL, TERMS_PATH } from "./config";
+import { GA_ID, ORG, PRIVACY_PATH, SITE_NAME, SITE_URL, TERMS_PATH } from "./config";
 
 export type LegalDoc = {
   path: string;
@@ -85,7 +85,7 @@ export const PRIVACY: LegalDoc = {
       paragraphs: [
         "**Information you give us.** When you use a form on the Website (for example to contact us, subscribe to the magazine or enquire about advertising) we receive the details you enter, such as your name, email address, phone number, company, postal address and message.",
         "**Information collected automatically.** Like most websites, our servers and hosting providers record technical data about each visit, such as IP address, browser type, the pages requested and the time of the request. We use it to run, secure and improve the Website.",
-        "**Cookies and similar technologies.** The Website uses cookies set by Google for advertising (see below). We also use your browser's session storage to remember that you have already seen an advertisement pop-up, so it is not shown again during the same visit. We do not use it to identify you.",
+        `**Cookies and similar technologies.** The Website uses cookies set by Google for advertising (see below)${GA_ID ? ", and Google Analytics cookies to measure how visitors use the Website, such as which pages are read and which links are clicked. Google Analytics reports are aggregated and do not identify you personally" : ""}. We also use your browser's session storage to remember that you have already seen an advertisement pop-up, so it is not shown again during the same visit. We do not use it to identify you.`,
       ],
     },
     {

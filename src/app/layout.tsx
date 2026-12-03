@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getAds } from "@/lib/ads";
 import AgentTools from "@/components/AgentTools";
-import { LOGO_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, WP_URL } from "@/lib/config";
+import Analytics from "@/components/Analytics";
+import { GA_ID, LOGO_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, WP_URL } from "@/lib/config";
 import "./globals.css";
 
 const body = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-body", display: "swap" });
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <Footer />
         <AgentTools />
+        {GA_ID && <Analytics gaId={GA_ID} />}
         {adsenseClient && (
           // Google AdSense auto ads (same publisher account as the WordPress site)
           <Script

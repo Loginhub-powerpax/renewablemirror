@@ -50,6 +50,9 @@ export const ORG = {
 export const TERMS_PATH = "/terms-of-use/";
 export const PRIVACY_PATH = "/privacy-policy/";
 
+/** Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = analytics off. */
+export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || "").trim();
+
 export const POSTS_PER_PAGE = 12;
 
 /** Category sections shown on the home page, in order. */

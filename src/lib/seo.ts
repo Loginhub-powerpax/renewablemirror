@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LEGACY_HOSTS, LOGO_URL, SITE_NAME, SITE_URL } from "./config";
 import { decodeEntities, truncate } from "./html";
+import { enrichJsonLd } from "./sponsored";
 import { getRankMathHead, type Post } from "./wp";
 
 const hostAlt = LEGACY_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|");
@@ -22,7 +23,7 @@ function attr(tag: string, name: string) {
 export type Seo = { metadata: Metadata; jsonLd: string[] };
 
 /** Converts Rank Math's <head> HTML into Next.js Metadata + JSON-LD blocks. */
-function parseHead(rawHead: string): Seo {
+function parseHead(rawHead: string, path: string): Seo {
   const head = toSiteUrls(rawHead);
   const meta: Record<string, string[]> = {};
   for (const tag of head.match(/<meta\s[^>]*>/gi) || []) {
@@ -40,8 +41,10 @@ function parseHead(rawHead: string): Seo {
   const metadata: Metadata = {
     title: { absolute: title || SITE_NAME },
     description: one("description"),
-    robots: one("robots"),
-    alternates: canonical ? { canonical } : undefined,
+    // Rank Math's robots tag is NOT used: the WordPress backend is deliberately hidden from search
+    // engines, so Rank Math reports "noindex, nofollow" for every page. Indexing is decided here
+    // (see NOINDEX_PATHS in seoForEntry).
+    alternates: { canonical: canonical || `${SITE_URL}${path}` },
     openGraph: {
       title: one("og:title"),
       description: one("og:description"),
@@ -77,14 +80,15 @@ const NOINDEX_PATHS = ["/cart/", "/cart-2/", "/checkout/", "/my-account/", "/sho
 
 export async function seoForEntry(entry: Post): Promise<Seo> {
   const seo = await buildSeo(entry);
-  if (NOINDEX_PATHS.includes(entry.path)) seo.metadata.robots = { index: false, follow: true };
+  seo.jsonLd = enrichJsonLd(seo.jsonLd, entry, `${SITE_URL}${entry.path}`);
+  seo.metadata.robots = NOINDEX_PATHS.includes(entry.path) ? { index: false, follow: true } : { index: true, follow: true };
   if (!seo.metadata.description) seo.metadata.description = `${entry.title} – ${SITE_NAME}, India's renewable energy magazine.`;
   return seo;
 }
 
 async function buildSeo(entry: Post): Promise<Seo> {
   const head = await getRankMathHead(entry.path);
-  if (head) return parseHead(head);
+  if (head) return parseHead(head, entry.path);
 
   const description = truncate(entry.excerpt, 160);
   const url = `${SITE_URL}${entry.path}`;

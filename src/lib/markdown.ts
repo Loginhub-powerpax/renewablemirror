@@ -6,6 +6,7 @@ import { parse, type HTMLElement, type Node } from "node-html-parser";
 import { HOME_SECTIONS, ORG, POSTS_PER_PAGE, PRIVACY_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, TERMS_PATH } from "./config";
 import { decodeEntities, demoteH1, rewriteHtml, stripTags, truncate } from "./html";
 import { LEGAL_DOCS, legalToMarkdown } from "./legal";
+import { disclosureText, sponsorOf } from "./sponsored";
 import {
   getAuthorBySlug,
   getCategories,
@@ -150,7 +151,8 @@ export function entryToMarkdown(entry: Post): string {
     `URL: ${SITE_URL}${entry.path}`,
   ].filter(Boolean);
   const image = entry.image ? `\n![${esc(entry.image.alt || entry.title)}](${entry.image.src})\n` : "";
-  return `# ${entry.title}\n\n${meta.join("  \n")}\n${image}\n${htmlToMarkdown(entry.content)}\n\n---\n\nSource: ${SITE_NAME} (${SITE_URL}/)\n`;
+  const disclosure = entry.type === "post" ? disclosureText(entry, sponsorOf(entry)) : null;
+  return `# ${entry.title}\n\n${meta.join("  \n")}\n${disclosure ? `\n> ${disclosure}\n` : ""}${image}\n${htmlToMarkdown(entry.content)}\n\n---\n\nSource: ${SITE_NAME} (${SITE_URL}/)\n`;
 }
 
 function archiveToMarkdown(title: string, description: string | undefined, base: string, page: number, items: PostSummary[], totalPages: number) {

@@ -15,6 +15,7 @@ import WpContent from "@/components/WpContent";
 import { POSTS_PER_PAGE, SITE_URL } from "@/lib/config";
 import { demoteH1, formatDate, rewriteHtml, stripTags, truncate } from "@/lib/html";
 import { seoForArchive, seoForEntry } from "@/lib/seo";
+import { disclosureText, sponsorOf, tagSponsoredLinks } from "@/lib/sponsored";
 import {
   getAuthorBySlug,
   getCategories,
@@ -169,6 +170,7 @@ async function PostView({ post }: { post: Post }) {
   // only show a summary when the editor wrote a real excerpt (not the auto-generated first paragraph)
   const norm = (t: string) => t.replace(/[^a-z0-9]/gi, "").toLowerCase();
   const showDek = !!post.excerpt && !norm(stripTags(post.content)).startsWith(norm(post.excerpt).slice(0, 80));
+  const disclosure = disclosureText(post, sponsorOf(post));
 
   return (
     <div className="container">
@@ -224,7 +226,13 @@ async function PostView({ post }: { post: Post }) {
             </figure>
           )}
 
-          <WpContent html={demoteH1(rewriteHtml(post.content))} className="entry-content" />
+          {disclosure && (
+            <p className="sponsored-note" role="note">
+              <strong>{post.categories.some((c) => c.slug === "guest-article") ? "Guest article" : "Sponsored"}:</strong> {disclosure}
+            </p>
+          )}
+
+          <WpContent html={tagSponsoredLinks(demoteH1(rewriteHtml(post.content)), post)} className="entry-content" />
 
           {post.tags.length > 0 && (
             <div className="tags">

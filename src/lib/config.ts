@@ -50,8 +50,12 @@ export const ORG = {
 export const TERMS_PATH = "/terms-of-use/";
 export const PRIVACY_PATH = "/privacy-policy/";
 
-/** Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = analytics off. */
-export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || "").trim();
+/**
+ * Google tag / GA4 ID. Default: the Google tag Site Kit installed on the WordPress site, so data keeps
+ * flowing into the same Analytics property. Override with NEXT_PUBLIC_GA_ID; set it to "off" to disable.
+ */
+const GA_ENV = (process.env.NEXT_PUBLIC_GA_ID ?? "GT-K4C2D4JN").trim();
+export const GA_ID = GA_ENV.toLowerCase() === "off" ? "" : GA_ENV;
 
 export const POSTS_PER_PAGE = 12;
 

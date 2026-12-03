@@ -15,6 +15,7 @@ import WpContent from "@/components/WpContent";
 import { POSTS_PER_PAGE, SITE_URL } from "@/lib/config";
 import { demoteH1, formatDate, rewriteHtml, stripTags, truncate } from "@/lib/html";
 import { seoForArchive, seoForEntry } from "@/lib/seo";
+import SponsoredView from "@/components/SponsoredView";
 import { disclosureText, sponsorOf, tagSponsoredLinks } from "@/lib/sponsored";
 import {
   getAuthorBySlug,
@@ -226,6 +227,13 @@ async function PostView({ post }: { post: Post }) {
             </figure>
           )}
 
+          {disclosure && (
+            <SponsoredView
+              sponsor={sponsorOf(post)?.name || "unknown"}
+              kind={post.categories.some((c) => c.slug === "guest-article") ? "guest" : "sponsored"}
+              title={post.title}
+            />
+          )}
           {disclosure && (
             <p className="sponsored-note" role="note">
               <strong>{post.categories.some((c) => c.slug === "guest-article") ? "Guest article" : "Sponsored"}:</strong> {disclosure}
